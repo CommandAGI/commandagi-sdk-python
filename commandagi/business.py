@@ -835,7 +835,6 @@ class CommandsNamespace:
                     f"expectedImpact=${cmd['expectedImpactUsd']}] {cmd['intent']}\n"
                     f"Target: {cmd['target']}\nAction: {cmd['action']}\nRollback: {cmd['rollbackPlan']}"
                 ),
-                "metadata": {"businessCommand": cmd},
             },
         )
 
