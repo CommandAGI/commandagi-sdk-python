@@ -32,6 +32,20 @@ from ._generated import (
 _CLIENT_NAMES = ("CommandAGI", "CommandAGIError", "Session")
 # The 3D kernel's client (observe, export, measure) uses the standard library only; it loads on first use too.
 _KERNEL_NAMES = ("Kernel", "KernelError")
+# Business intelligence & command layer (standard library only; loads on first use).
+_BUSINESS_NAMES = (
+    "compute_unit_economics",
+    "compute_channel_mix",
+    "compute_market_share",
+    "detect_trend_signals",
+    "filter_datasets",
+    "analyze_revenue_funnel",
+    "evaluate_experiment",
+    "create_business_command",
+    "validate_business_command",
+    "command_from_session_opportunity",
+    "rollup_telemetry_to_business",
+)
 
 
 def __getattr__(name):
@@ -43,6 +57,10 @@ def __getattr__(name):
         from . import kernel
 
         return getattr(kernel, name)
+    if name in _BUSINESS_NAMES:
+        from . import business
+
+        return getattr(business, name)
     raise AttributeError(f"module 'commandagi' has no attribute {name!r}")
 
 

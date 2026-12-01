@@ -30,6 +30,15 @@ import requests
 import websocket  # from the `websocket-client` package
 
 from .kernel import USER_AGENT
+from .business import (
+    BusinessNamespace,
+    CommandsNamespace,
+    DatasetsNamespace,
+    EconomicsNamespace,
+    ExperimentsNamespace,
+    IntelligenceNamespace,
+    TelemetryNamespace,
+)
 
 from ._generated import (
     DEFAULT_BASE_URL,
@@ -78,6 +87,13 @@ class CommandAGI(GeneratedClient):
         self.timeout = timeout
         self._ids = itertools.count(1)
         self._bind_namespaces()
+        self.business = BusinessNamespace(self)
+        self.intelligence = IntelligenceNamespace(self)
+        self.datasets = DatasetsNamespace(self)
+        self.economics = EconomicsNamespace(self)
+        self.experiments = ExperimentsNamespace(self)
+        self.commands = CommandsNamespace(self)
+        self.telemetry = TelemetryNamespace(self)
 
     # ── transport ────────────────────────────────────────────────────────────────────────────────
     def call(self, tool: str, args: Optional[Dict[str, Any]] = None, *, timeout: Any = _UNSET) -> Any:
