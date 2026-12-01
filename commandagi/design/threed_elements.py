@@ -979,6 +979,12 @@ _SheetFoldFeatureOptional = TypedDict("_SheetFoldFeatureOptional", {"line": str,
 class SheetFoldFeature(_SheetFoldFeatureRequired, _SheetFoldFeatureOptional):
     pass
 
+#: A FORMED FEATURE pressed into a flat sheet along a line of a sketch drawn on its face: a `bead` (a rib: the sheet pushed out into a round-bottomed channel, closed at both ends, which stiffens a panel) or a `louvre` (a lanced vent: the sheet cut along the line and the half on one side pushed out into a hood, open on the line). Its section is a circular arc of chord `width` and height `depth`, the sheet's thickness kept along it; its ends are rounded. A press or a turret punch forms it while the sheet is flat, so it comes before the part's first bend, and the flat pattern carries it.
+_SheetFormFeatureRequired = TypedDict("_SheetFormFeatureRequired", {"type": Literal["sheetForm"], "sketch": str, "id": str, "name": str})
+_SheetFormFeatureOptional = TypedDict("_SheetFormFeatureOptional", {"kind": 'SheetFormKind', "line": str, "width": float, "depth": float, "thickness": float, "reverse": bool, "flip": bool, "suppressed": bool, "error": str, "consumes": List[str], "declaredBy": 'CodeFeature'}, total=False)
+class SheetFormFeature(_SheetFormFeatureRequired, _SheetFormFeatureOptional):
+    pass
+
 #: One gauge of a custom table.
 _SheetGaugeRequired = TypedDict("_SheetGaugeRequired", {"gauge": str, "thickness": float})
 _SheetGaugeOptional = TypedDict("_SheetGaugeOptional", {"bendRadius": float, "kFactor": float}, total=False)
@@ -1648,6 +1654,12 @@ _SheetFoldPropsOptional = TypedDict("_SheetFoldPropsOptional", {"line": str, "an
 class SheetFoldProps(_SheetFoldPropsRequired, _SheetFoldPropsOptional):
     pass
 
+#: The keywords of sheetForm(…): the SheetFormFeature fields, in snake_case.
+_SheetFormPropsRequired = TypedDict("_SheetFormPropsRequired", {"sketch": str, "id": str})
+_SheetFormPropsOptional = TypedDict("_SheetFormPropsOptional", {"kind": 'SheetFormKind', "line": str, "width": float, "depth": float, "thickness": float, "reverse": bool, "flip": bool, "suppressed": bool, "consumes": List[str], "name": str}, total=False)
+class SheetFormProps(_SheetFormPropsRequired, _SheetFormPropsOptional):
+    pass
+
 #: The keywords of unfold(…): the UnfoldFeature fields, in snake_case.
 _UnfoldPropsRequired = TypedDict("_UnfoldPropsRequired", {"id": str})
 _UnfoldPropsOptional = TypedDict("_UnfoldPropsOptional", {"k_factor": float, "bends": List[str], "suppressed": bool, "consumes": List[str], "name": str}, total=False)
@@ -2000,6 +2012,8 @@ RouteBias = Literal["x-first", "y-first"]
 
 RoutingRule = Literal["45", "90", "any"]
 
+SheetFormKind = Literal["bead", "louvre"]
+
 SheetRelief = Literal["none", "rectangular", "obround"]
 
 #: WHICH POINT of the target, once it is flattened onto the sketch plane.
@@ -2076,6 +2090,7 @@ THREED_ELEMENTS: Dict[str, type] = {
     "sheetFlange": SheetFlangeProps,
     "sheetHem": SheetHemProps,
     "sheetFold": SheetFoldProps,
+    "sheetForm": SheetFormProps,
     "unfold": UnfoldProps,
     "sheetRefold": SheetRefoldProps,
     "frameMember": FrameMemberProps,
