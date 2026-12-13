@@ -30,6 +30,14 @@ from ._generated import (
 # The client (and its HTTP and WebSocket dependencies) loads on first use, so `commandagi.design` — which
 # declares structure and never touches the network — imports anywhere, Pyodide included.
 _CLIENT_NAMES = ("CommandAGI", "CommandAGIError", "Session")
+# Standalone local desktop-vm-runtime client (zero API key, requests only; loads on first use).
+_LOCAL_COMPUTER_NAMES = (
+    "LocalComputer",
+    "LocalComputerError",
+    "ENV_LOCAL_PORT",
+    "ENV_LOCAL_URL",
+    "DEFAULT_LOCAL_PORT",
+)
 # The 3D kernel's client (observe, export, measure) uses the standard library only; it loads on first use too.
 _KERNEL_NAMES = ("Kernel", "KernelError")
 # Business intelligence & command layer (standard library only; loads on first use).
@@ -53,6 +61,10 @@ def __getattr__(name):
         from . import client
 
         return getattr(client, name)
+    if name in _LOCAL_COMPUTER_NAMES:
+        from . import local_computer
+
+        return getattr(local_computer, name)
     if name in _KERNEL_NAMES:
         from . import kernel
 
@@ -68,6 +80,9 @@ __all__ = [
     "CommandAGI",
     "CommandAGIError",
     "Session",
+    "LocalComputer",
+    "LocalComputerError",
+    "ENV_LOCAL_PORT",
     "Kernel",
     "KernelError",
     "DesktopControls",
